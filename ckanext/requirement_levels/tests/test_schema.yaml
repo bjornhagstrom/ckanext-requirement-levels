@@ -1,0 +1,50 @@
+scheming_version: 2
+dataset_type: dataset
+about: A small schema for the tests of ckanext-requirement-levels
+about_url: https://github.com/
+dataset_fields:
+  - field_name: title
+    label: Title
+    preset: title
+    required: true
+    form_placeholder: Title
+  - field_name: name
+    label: URL
+    preset: dataset_slug
+    form_placeholder: my-dataset
+  - field_name: notes
+    label: Description
+    form_snippet: markdown.html
+  - field_name: version
+    label: Version
+    field_level: optional
+  - field_name: author
+    label: Author
+  - field_name: provenance
+    label: Provenance
+    field_level: recommended
+  - field_name: internal_note
+    label: Internal note
+    field_hidden: true
+  - field_name: contact_email
+    label: Contact email
+    validators: ignore_missing unicode_safe email_validator
+    field_hidden: true
+  - field_name: access
+    label: Access
+    preset: select
+    choices:
+      - value: open
+        label: Open
+      - value: closed
+        label: Closed
+    field_level: optional
+  - field_name: owner_org
+    label: Organization
+    preset: dataset_organization
+resource_fields:
+  - field_name: url
+    label: URL
+    preset: resource_url_upload
+  - field_name: name
+    label: Name

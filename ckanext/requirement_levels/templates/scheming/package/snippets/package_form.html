@@ -1,0 +1,73 @@
+{#
+Overrides only the block `basic_fields` of ckanext-scheming's package_form.html (3.1.0). The loop is the one
+upstream has; each field is wrapped in a div that carries its level, and a toolbar sits above the fields.
+
+A hidden field is still rendered, inside a `hidden` div, so the form submits its value. Leaving a field out of
+the form would clear it on the next save, because package_update replaces the whole dataset.
+#}
+{% ckan_extends %}
+
+{% block basic_fields %}
+  {%- if not dataset_type -%}
+    <p>
+    dataset_type not passed to template. your version of CKAN
+    might not be compatible with ckanext-scheming
+    </p>
+  {%- endif -%}
+
+  {%- set schema = h.scheming_get_dataset_schema(dataset_type) -%}
+  {%- set pages = h.scheming_get_dataset_form_pages(dataset_type) -%}
+  {%- if pages -%}
+    {%- set active_page = data.get('_form_page', 1) | int -%}
+    {%- set fields = pages[active_page - 1]['fields'] -%}
+  {%- else -%}
+    {%- set fields = schema.dataset_fields -%}
+  {%- endif -%}
+  {% asset 'requirement_levels/requirement_levels' %}
+  {% asset 'requirement_levels/requirement_levels_js' %}
+  <div class="rl-levels" data-show-recommended>
+    {%- snippet 'requirement_levels/toolbar.html' -%}
+    {%- for field in fields -%}
+      {%- if field.form_snippet is not none -%}
+        {#- Whether the field has a value, worked out before a default is written into data. -#}
+        {%- set has_value = '1' if data.get(field.field_name) else '0' -%}
+        {%- set has_error = '1' if errors.get(field.field_name) else '0' -%}
+        {%- set shown = h.requirement_levels_field(field) -%}
+        {%- if field.field_name not in data %}
+          {# Set the field default value before rendering but only if
+          it doesn't already exist in data which would mean the form
+          has been submitted. #}
+          {% if field.default_jinja2 %}
+            {% do data.__setitem__(
+              field.field_name,
+              h.scheming_render_from_string(field.default_jinja2)) %}
+          {% elif field.default %}
+            {% do data.__setitem__(field.field_name, field.default) %}
+          {% endif %}
+        {% endif -%}
+        <div class="rl-field"
+             data-level="{{ shown.level }}"
+             data-has-value="{{ has_value }}"
+             data-has-error="{{ has_error }}"
+             {%- if shown.hidden %} data-hidden="1"{% if has_error == '0' %} hidden{% endif %}{% endif %}>
+          {%- snippet 'scheming/snippets/form_field.html',
+            field=field,
+            data=data,
+            errors=errors,
+            licenses=c.licenses,
+            entity_type='dataset',
+            object_type=dataset_type
+          -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  {%- if pages -%}
+    <input type="hidden" name="_ckan_phase" value="{{ active_page }}" />
+  {%- elif 'resource_fields' not in schema -%}
+    <!-- force controller to skip resource-editing step for this type -->
+    <input type="hidden" name="_ckan_phase" value="" />
+  {%- endif -%}
+
+{% endblock %}

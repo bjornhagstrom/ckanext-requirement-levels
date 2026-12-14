@@ -1,0 +1,9 @@
+requirement_levels:
+  filter: cssrewrite
+  output: requirement_levels/%(version)s_requirement_levels.css
+  contents:
+    - css/requirement-levels.css
+requirement_levels_js:
+  output: requirement_levels/%(version)s_requirement_levels.js
+  contents:
+    - js/requirement-levels.js

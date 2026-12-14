@@ -1,0 +1,65 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_call:   # release.yml runs these before it publishes
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    # Syntax errors and undefined names, as CKAN's own extensions check before their tests.
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "flake8>=7"
+      - run: python -m flake8 --count --select=E9,F63,F7,F82 --show-source --statistics ckanext
+
+  ckan-imports:
+    # Only the public parts of CKAN (ckan.plugins and ckan.plugins.toolkit), or others listed with a reason in
+    # ckan-imports-allowed.txt. No CKAN needed: the check reads the source.
+    name: Public parts of CKAN
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 bin/check-ckan-imports
+
+  pytest:
+    # Every supported CKAN release line: the newest 2.10, 2.11.1 (the oldest supported 2.11), the newest 2.11 and 2.12.
+    name: CKAN ${{ matrix.ckan }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ckan: "2.10"
+            solr: "2.10"
+          - ckan: "2.11.1"
+            solr: "2.11"
+          - ckan: "2.11"
+            solr: "2.11"
+          - ckan: "2.12"
+            solr: "2.12"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the tests (an isolated docker compose stack)
+        env:
+          CKAN_VERSION: ${{ matrix.ckan }}
+          SOLR_VERSION: ${{ matrix.solr }}
+        run: |
+          docker compose -f docker-compose.test.yml up \
+            --build --abort-on-container-exit --exit-code-from tests
+          docker compose -f docker-compose.test.yml down -v

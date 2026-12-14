@@ -1,0 +1,54 @@
+# Levels for the dataset form of ckanext-dcat's `dcat_ap_full` schema (ckanext-dcat 2.4.4), taken from the
+# obligations of DCAT-AP 3.0.0 for the class Dataset ("Quick Reference of Classes and Properties",
+# https://semiceu.github.io/DCAT-AP/releases/3.0.0/): Mandatory, Recommended, Optional. The cardinalities
+# changed in 3.0.1 (spatial resolution), the obligations did not, as far as a summary of that page says.
+#
+# Use: ckanext.requirement_levels.file = /path/to/dcat_ap_full.yaml
+#
+# Left out on purpose, because the schema requires them and a schema requirement always wins:
+#   title (dct:title, Mandatory), notes (dct:description, Mandatory), name (the URL, CKAN needs it).
+#
+# Fields that DCAT-AP does not list for Dataset (a CKAN field or a ckanext-dcat addition) are optional,
+# except where the nearest DCAT-AP property says otherwise (license_id, see below).
+# The distribution form (resources) is not covered by this extension.
+
+dataset:
+  # Recommended in DCAT-AP (also the default for a field without an entry, listed so that
+  # `ckan requirement-levels list` shows where the level comes from).
+  tag_string: recommended          # dcat:keyword
+  contact: recommended             # dcat:contactPoint
+  publisher: recommended           # dct:publisher
+  theme: recommended               # dcat:theme
+  spatial_coverage: recommended    # dct:spatial (geographical coverage)
+  temporal_coverage: recommended   # dct:temporal
+  license_id: recommended          # no dataset property in DCAT-AP; dct:license is Recommended on Distribution
+  owner_org: recommended           # the CKAN organisation: no DCAT-AP property, and the fallback for the publisher
+
+  # Optional in DCAT-AP.
+  creator: optional                # dct:creator
+  url: optional                    # dcat:landingPage
+  issued: optional                 # dct:issued (release date)
+  modified: optional               # dct:modified (modification date)
+  version: optional                # dcat:version
+  version_notes: optional          # adms:versionNotes
+  identifier: optional             # dct:identifier
+  alternate_identifier: optional   # adms:identifier (other identifier)
+  frequency: optional              # dct:accrualPeriodicity
+  provenance: optional             # dct:provenance
+  dcat_type: optional              # dct:type
+  temporal_resolution: optional    # dcat:temporalResolution
+  spatial_resolution_in_meters: optional   # dcat:spatialResolutionInMeters
+  access_rights: optional          # dct:accessRights
+  language: optional               # dct:language
+  documentation: optional          # foaf:page
+  conforms_to: optional            # dct:conformsTo
+  is_referenced_by: optional       # dct:isReferencedBy
+  applicable_legislation: optional # dcatap:applicableLegislation (new in 3.x)
+  has_version: optional            # dcat:hasVersion
+  qualified_relation: optional     # dcat:qualifiedRelation (new in 3.x)
+  provenance_activity: optional    # prov:wasGeneratedBy
+  qualified_attribution: optional  # prov:qualifiedAttribution
+
+  # Not a DCAT-AP property of Dataset: optional.
+  homepage: optional               # a ckanext-dcat addition
+  uri: optional                    # the URI of the dataset, generated when empty

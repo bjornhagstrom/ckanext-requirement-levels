@@ -1,0 +1,7 @@
+version: 1
+groups:
+  - annotation: ckanext-requirement-levels
+    options:
+      - key: ckanext.requirement_levels.file
+        default: ""
+        description: Path to a YAML file with a level (required, recommended, optional) and a hidden flag per dataset field. It overrides the field_level and field_hidden keys of the schema.

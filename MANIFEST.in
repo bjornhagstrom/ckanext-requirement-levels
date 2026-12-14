@@ -1,0 +1,9 @@
+include README.md LICENSE CHANGELOG.md SECURITY.md CONTRIBUTING.md AI_ASSISTANCE.md
+recursive-include ckanext/requirement_levels/templates *
+recursive-include ckanext/requirement_levels/assets *
+include ckanext/requirement_levels/config_declaration.yaml
+recursive-include examples *.yaml
+recursive-include ckanext/requirement_levels/i18n *
+include ckanext/requirement_levels/tests/*.yaml
+global-exclude *.py[cod] __pycache__
+include babel.cfg babel_ckan_tag_shims.py pytest.ini test.ini

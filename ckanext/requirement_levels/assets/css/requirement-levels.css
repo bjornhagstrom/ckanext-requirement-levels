@@ -1,0 +1,59 @@
+/* A field is only hidden when the script that shows it again has started (data-rl-ready), so a browser without
+   JavaScript still shows every field. A hidden field is a different case: the markup carries `hidden`. */
+.rl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.rl-toolbar[hidden] {
+  display: none;
+}
+
+.rl-toolbar__btn {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--rl-line, #adb5bd);
+  border-radius: 999px;
+  background: var(--rl-bg, transparent);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rl-toolbar__btn[aria-pressed="true"] {
+  background: var(--rl-on, #0b6e5a);
+  border-color: var(--rl-on, #0b6e5a);
+  color: var(--rl-on-text, #fff);
+}
+
+.rl-toolbar__btn[disabled] {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.rl-toolbar__btn:not([disabled]):focus-visible {
+  outline: 2px solid var(--rl-on, #0b6e5a);
+  outline-offset: 2px;
+}
+
+.rl-levels[data-rl-ready] .rl-field[data-level="recommended"],
+.rl-levels[data-rl-ready] .rl-field[data-level="optional"] {
+  display: none;
+}
+
+.rl-levels[data-rl-ready][data-show-recommended] .rl-field[data-level="recommended"],
+.rl-levels[data-rl-ready][data-show-optional] .rl-field[data-level="optional"] {
+  display: block;
+}
+
+/* A field that already has a value, or an error, stays visible whatever the buttons say. A hidden field with a
+   value stays hidden: that is what hiding it is for. */
+.rl-levels .rl-field[data-has-value="1"]:not([data-hidden="1"]),
+.rl-levels .rl-field[data-has-error="1"] {
+  display: block !important;
+}
+
+.rl-levels .rl-field[hidden] {
+  display: none !important;
+}

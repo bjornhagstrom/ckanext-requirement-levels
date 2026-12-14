@@ -1,0 +1,38 @@
+# Swedish translations for ckanext-requirement-levels.
+# Copyright (C) 2026 Bjorn Hagstrom
+# This file is distributed under the same license as the ckanext-requirement-levels project.
+msgid ""
+msgstr ""
+"Project-Id-Version: ckanext-requirement-levels 0.1.0\n"
+"Report-Msgid-Bugs-To: bjorn@hagstrom.nu\n"
+"POT-Creation-Date: 2026-11-07 20:55+0000\n"
+"PO-Revision-Date: 2026-12-14 17:01+0000\n"
+"Last-Translator: Bjorn Hagstrom <bjorn@hagstrom.nu>\n"
+"Language: sv\n"
+"Language-Team: Swedish\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ckanext/requirement_levels/templates/requirement_levels/toolbar.html:1
+msgid "Show fields by level"
+msgstr "Visa fält efter nivå"
+
+#: ckanext/requirement_levels/templates/requirement_levels/toolbar.html:4
+msgid "Required fields are always shown"
+msgstr "Obligatoriska fält visas alltid"
+
+#: ckanext/requirement_levels/templates/requirement_levels/toolbar.html:5
+msgid "Required"
+msgstr "Obligatoriska"
+
+#: ckanext/requirement_levels/templates/requirement_levels/toolbar.html:8
+msgid "Recommended"
+msgstr "Rekommenderade"
+
+#: ckanext/requirement_levels/templates/requirement_levels/toolbar.html:11
+msgid "Optional"
+msgstr "Valfria"
+

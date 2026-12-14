@@ -1,0 +1,40 @@
+# Translations template for ckanext-requirement-levels.
+# Copyright (C) 2026 Bjorn Hagstrom
+# This file is distributed under the same license as the
+# ckanext-requirement-levels project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ckanext-requirement-levels 0.1.0\n"
+"Report-Msgid-Bugs-To: bjorn@hagstrom.nu\n"
+"POT-Creation-Date: 2026-11-07 20:55+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ckanext/requirement_levels/templates/requirement_levels/toolbar.html:1
+msgid "Show fields by level"
+msgstr ""
+
+#: ckanext/requirement_levels/templates/requirement_levels/toolbar.html:4
+msgid "Required fields are always shown"
+msgstr ""
+
+#: ckanext/requirement_levels/templates/requirement_levels/toolbar.html:5
+msgid "Required"
+msgstr ""
+
+#: ckanext/requirement_levels/templates/requirement_levels/toolbar.html:8
+msgid "Recommended"
+msgstr ""
+
+#: ckanext/requirement_levels/templates/requirement_levels/toolbar.html:11
+msgid "Optional"
+msgstr ""
+
